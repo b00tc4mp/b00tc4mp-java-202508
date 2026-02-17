@@ -86,12 +86,14 @@ cd /home/eddy-c/workspace/b00tc4mp-java-202508/staff/eduardo-criado/product/api
 ## Endpoints Disponibles
 
 ### Públicos (no requieren autenticación):
+
 - `POST /users` - Registrar usuario
 - `POST /users/auth` - Autenticar y obtener token JWT
 - `POST /test/reset` - Resetear datos (⚠️ solo para testing)
 - `GET /hello` - Endpoint de prueba
 
 ### Protegidos (requieren JWT):
+
 - `GET /users/all` - Obtener todos los usuarios
 - `GET /users/info` - Obtener información del usuario autenticado
 
@@ -114,6 +116,7 @@ curl -X POST http://localhost:8080/api/users/auth \
 ```
 
 Respuesta:
+
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiJ9..."
@@ -146,6 +149,7 @@ mvn clean test
 ```
 
 **Resultado:**
+
 ```
 [INFO] Running com.example.data.DataTest
 [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
@@ -156,6 +160,7 @@ Total: 28 tests
 ```
 
 **Características:**
+
 - ✅ No requieren servidor corriendo
 - ✅ Muy rápidos (~70ms)
 - ✅ Prueban Logic y Data directamente
@@ -189,12 +194,12 @@ Ejecutar tests de integración que prueban la API completa end-to-end:
 
 ### Diferencias entre Tests
 
-| Tipo | Unitarios | Integración |
-|------|-----------|-------------|
-| **Servidor** | ❌ No requiere | ✅ Requiere corriendo |
-| **Velocidad** | ⚡ Muy rápido | 🐌 Más lento |
-| **HTTP** | ❌ No usa | ✅ Usa HTTP real |
-| **Alcance** | Lógica aislada | Sistema completo |
+| Tipo          | Unitarios      | Integración           |
+| ------------- | -------------- | --------------------- |
+| **Servidor**  | ❌ No requiere | ✅ Requiere corriendo |
+| **Velocidad** | ⚡ Muy rápido  | 🐌 Más lento          |
+| **HTTP**      | ❌ No usa      | ✅ Usa HTTP real      |
+| **Alcance**   | Lógica aislada | Sistema completo      |
 
 Ver [TESTS_API_APP.md](../TESTS_API_APP.md) para más detalles sobre las diferencias.
 
@@ -209,6 +214,7 @@ La API usa JSON Web Tokens para autenticación stateless:
 5. El servidor valida el token en endpoints protegidos
 
 ### Ventajas:
+
 - Sin estado (stateless)
 - Escalable
 - Seguro
